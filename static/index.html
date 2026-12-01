@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Startup Strategy Advisor</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <span class="brand-icon">✦</span>
+        Startup<span>Advisor</span>
+    </div>
+
+    <div class="nav-tag">AI BUSINESS INTELLIGENCE</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            <span></span>
+            POWERED BY MULTI-AGENT AI
+        </div>
+
+        <h1>Turn Your Startup Idea Into a <span>Business Strategy.</span></h1>
+
+        <p>
+            Six specialized AI agents work together to analyze your
+            startup idea, evaluate opportunities and create your
+            business strategy.
+        </p>
+
+    </section>
+
+    <section class="workspace">
+
+        <div class="form-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-label">GET STARTED</span>
+                    <h2>Tell us about your startup</h2>
+                    <p>Complete the details below to begin your analysis.</p>
+                </div>
+
+                <div class="step-number">01</div>
+            </div>
+
+            <form id="startupForm">
+
+                <label>Startup Idea</label>
+
+                <textarea
+                    id="startup_idea"
+                    placeholder="Describe your startup idea and the problem it solves..."
+                    required
+                    minlength="10"
+                    maxlength="2000"
+                ></textarea>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Industry</label>
+                        <select id="industry" required>
+                            <option value="">Select Industry</option>
+                            <option>Technology</option>
+                            <option>Healthcare</option>
+                            <option>Education</option>
+                            <option>E-commerce</option>
+                            <option>Finance</option>
+                            <option>Food and Beverage</option>
+                            <option>Artificial Intelligence</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Country</label>
+                        <input
+                            id="country"
+                            type="text"
+                            placeholder="e.g. Pakistan"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <label>Target Audience</label>
+
+                <input
+                    id="target_audience"
+                    type="text"
+                    placeholder="e.g. Students, small businesses..."
+                    required
+                >
+
+                <label>Available Startup Budget</label>
+
+                <div class="budget-row">
+
+                    <input
+                        id="budget"
+                        type="number"
+                        min="1"
+                        step="any"
+                        placeholder="Enter your budget"
+                        required
+                    >
+
+                    <select id="currency">
+                        <option value="USD">USD</option>
+                        <option value="PKR">PKR</option>
+                        <option value="GBP">GBP</option>
+                        <option value="EUR">EUR</option>
+                    </select>
+
+                </div>
+
+                <button type="submit" id="analyzeBtn">
+                    Generate Business Strategy
+                    <span>→</span>
+                </button>
+
+            </form>
+
+        </div>
+
+        <aside class="info-panel">
+
+            <div class="info-top">
+                <span class="section-label">YOUR AI TEAM</span>
+                <span class="online-dot">● ONLINE</span>
+            </div>
+
+            <h3>Six agents.<br>One complete strategy.</h3>
+
+            <div class="agent-list">
+
+                <div class="agent-item">
+                    <span class="agent-icon">⌕</span>
+                    <div>
+                        <strong>Market Research</strong>
+                        <small>Market and competitors</small>
+                    </div>
+                </div>
+
+                <div class="agent-item">
+                    <span class="agent-icon">✧</span>
+                    <div>
+                        <strong>Idea Validation</strong>
+                        <small>Demand and feasibility</small>
+                    </div>
+                </div>
+
+                <div class="agent-item">
+                    <span class="agent-icon">◇</span>
+                    <div>
+                        <strong>Risk Assessment</strong>
+                        <small>Identify business risks</small>
+                    </div>
+                </div>
+
+                <div class="agent-item">
+                    <span class="agent-icon">↗</span>
+                    <div>
+                        <strong>Financial Analyst</strong>
+                        <small>Budget and projections</small>
+                    </div>
+                </div>
+
+                <div class="agent-item">
+                    <span class="agent-icon">◎</span>
+                    <div>
+                        <strong>Growth Strategist</strong>
+                        <small>Marketing and growth</small>
+                    </div>
+                </div>
+
+                <div class="agent-item">
+                    <span class="agent-icon">▤</span>
+                    <div>
+                        <strong>Report Generator</strong>
+                        <small>Investor-ready report</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="info-footer">
+                AI-powered business intelligence
+            </div>
+
+        </aside>
+
+    </section>
+
+    <section id="loading" class="loading hidden">
+
+        <div class="loader"></div>
+
+        <h3>Your AI agents are working...</h3>
+
+        <p>
+            Researching, validating and preparing your startup strategy.
+            This may take a few minutes.
+        </p>
+
+    </section>
+
+    <section id="errorBox" class="error-box hidden"></section>
+
+    <section id="results" class="results hidden">
+
+        <div class="result-heading">
+            <span class="section-label">ANALYSIS COMPLETE</span>
+            <h2>Your Startup Strategy</h2>
+            <p>Your AI-generated business strategy is ready.</p>
+        </div>
+
+        <div class="report-actions">
+            <a id="downloadBtn" href="#" target="_blank">
+                Download PDF Report ↓
+            </a>
+        </div>
+
+        <pre id="reportContent"></pre>
+
+    </section>
+
+</main>
+
+<footer>
+    AI Startup Strategy Advisor <span>·</span> Multi-Agent Intelligence
+</footer>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

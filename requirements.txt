@@ -1,0 +1,8 @@
+
+crewai
+fastapi
+uvicorn
+python-dotenv
+reportlab
+pydantic
+python-multipart
